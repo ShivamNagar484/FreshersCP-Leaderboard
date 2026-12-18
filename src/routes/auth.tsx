@@ -2,7 +2,7 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { useAuth } from "@/hooks/use-auth";
-import { lovable } from "@/integrations/lovable";
+import { supabase } from "@/integrations/supabase/client";
 import { SITE_NAME } from "@/lib/config";
 
 export const Route = createFileRoute("/auth")({
@@ -30,9 +30,12 @@ function SignIn() {
   async function signIn() {
     setPending(true);
     setError(null);
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: `${window.location.origin}/auth`,
-      extraParams: { prompt: "select_account" },
+    const result = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth`,
+        queryParams: { prompt: "select_account" },
+      },
     });
     if (result.error) {
       setError("Google sign-in didn't complete. Please try again.");
