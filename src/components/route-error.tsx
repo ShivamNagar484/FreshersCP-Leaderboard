@@ -2,12 +2,13 @@ import { Link, useRouter, type ErrorComponentProps } from "@tanstack/react-route
 
 import { Button } from "@/components/ui/button";
 
-export function RouteError({ reset }: ErrorComponentProps) {
+export function RouteError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
     <div className="mx-auto max-w-6xl px-4 py-24 md:px-8">
       <h1 className="text-2xl font-semibold tracking-tight">Couldn't load this page</h1>
       <p className="mt-2 text-muted-foreground">The data didn't come through. It usually works on a second try.</p>
+      <p className="mt-2 text-sm text-red-400">Debug: {String((error as Error)?.message ?? error)}</p>
       <Button
         className="mt-6"
         onClick={() => {
