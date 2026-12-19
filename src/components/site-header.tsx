@@ -54,10 +54,6 @@ export function SiteHeader() {
                 Sign out
               </button>
             </>
-          ) : auth.ready ? (
-            <Link to="/auth" className={navLink}>
-              Organisers
-            </Link>
           ) : null}
         </nav>
       </div>
